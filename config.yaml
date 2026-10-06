@@ -1,0 +1,47 @@
+wrds:
+  username: "davidmoriarty"          # Set your WRDS username here
+
+dates:
+  start: "2020-01-01"
+  end:   "2025-12-31"
+
+strategy:
+  overlap_window_days: 30     # Max days between congress and insider trade dates
+  holding_period_days: 60     # Calendar days to hold each position
+  min_price:           5.0    # Minimum stock price filter ($)
+  min_avg_volume:      1000000  # Minimum 20-day avg dollar volume ($)
+  min_trade_size:      5000   # Minimum insider trade value to count ($)
+  txn_cost_bps:        10     # One-way transaction cost in basis points
+
+paths:
+  raw_congress_house:   "data/raw/congress/house_trades.csv"
+  raw_congress_senate:  "data/raw/congress/senate_trades.csv"
+  raw_usaspending:      "data/raw/usaspending/"
+  processed:            "data/processed/"
+
+# ETF / fund tickers to exclude from congressional trades
+etf_exclusions:
+  - SPY
+  - QQQ
+  - IVV
+  - VOO
+  - VTI
+  - GLD
+  - TLT
+  - IWM
+  - EFA
+  - EEM
+  - AGG
+  - BND
+  - VNQ
+  - XLE
+  - XLF
+  - XLK
+  - XLV
+  - XLI
+  - XLP
+  - XLU
+  - XLB
+  - XLRE
+  - XLC
+  - XLY
